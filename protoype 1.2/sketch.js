@@ -30,7 +30,7 @@ function draw() {
   background(252, 186, 3); 
 
     if (window.nfcEnabled) {
-      if (isNfcTag('red')) {
+      if (isNfcTag(red)) {
         drawRedEffect();
       }
       else if (isNfcTag(tagId !== 'red')){
