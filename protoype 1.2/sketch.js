@@ -4,13 +4,13 @@ const tagIds = {
 
 //let chime; 
 
-//const chime = new Audio('www.myinstants.com/media/sounds/clock_Q4ZLaIZ.mp3');
+const chime = new Audio('www.myinstants.com/media/sounds/clock_Q4ZLaIZ.mp3');
 
 async function setup() {
   
   createCanvas(windowWidth, windowHeight);
   enablePermissionsTap(['sound', 'nfc'], 'tap for NFC and audio!!');
-  chime = await loadSound('clock_Q4ZLaIZ.mp3');
+  //chime = await loadSound('clock_Q4ZLaIZ.mp3');
 }
 
 function setupTagAliases() {
@@ -44,6 +44,8 @@ function draw() {
 
 function drawRedEffect() {
   chime.play();
+  textSize(40);
+  text('im so red man')
 
 }
 
