@@ -6,7 +6,7 @@ const chime = new Audio('www.myinstants.com/media/sounds/clock_Q4ZLaIZ.mp3');
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
-  enableNfcTap('Tap to enable NFC');
+  enablePermissionsTap(['sound', 'nfc'], 'tap for NFC and audio!!');
 }
 
 function setupTagAliases() {
