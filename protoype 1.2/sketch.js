@@ -4,14 +4,15 @@
 
 const tagIds = {
   red: '04:BA:83:36:DF:2A:81', // Paste the serial number for your shirt tag here.
-
 };
 
-let scanCount = 0;
+const chime = new Audio('www.myinstants.com/media/sounds/clock_Q4ZLaIZ.mp3');
+
+/*let scanCount = 0;
 let shirtReads = 0;
 let tableReads = 0;
 let lastTagLabel = 'No tag scanned yet';
-let lastScanTime = 0;
+let lastScanTime = 0; */
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -38,11 +39,11 @@ function setAliasIfPresent(serialNumber, alias) {
 }
 
 function draw() {
-  background(24, 26, 30);
+  background(252, 186, 3);
 
   if (window.nfcEnabled) {
     if (isNfcTag('red')) {
-      drawShirtEffect();
+      drawRedEffect();
     } else {
       drawReadyState();
     }
@@ -88,7 +89,7 @@ function drawReadyState() {
   text(setupHintText(), width / 2, height / 2 + 44, width - 56);
 }
 
-function drawShirtEffect() {
+function drawRedEffect() {
   background(220, 72, 92);
   const pulse = 1 + sin((millis() - lastScanTime) * 0.01) * 0.08;
 
@@ -97,58 +98,16 @@ function drawShirtEffect() {
   push();
   translate(width / 2, height / 2 - 30);
   scale(pulse);
-  drawShirtShape(0, 0, min(width * 0.46, 210));
   pop();
 
   fill(255);
   textSize(42);
-  text('shirt', width / 2, height / 2 + 150);
+  text('red', width / 2, height / 2 + 150);
+
+  chime.play("www.myinstants.com/media/sounds/clock_Q4ZLaIZ.mp3") 
 }
 
-function drawTableEffect() {
-  background(48, 96, 176);
-  const lift = sin((millis() - lastScanTime) * 0.008) * 8;
 
-  fill(255, 235);
-  noStroke();
-  push();
-  translate(width / 2, height / 2 + lift);
-  drawTableShape(0, 0, min(width * 0.62, 260));
-  pop();
-
-  fill(255);
-  textSize(42);
-  text('table', width / 2, height / 2 + 150);
-}
-
-function drawShirtShape(x, y, size) {
-  const half = size / 2;
-  beginShape();
-  vertex(x - half * 0.9, y - half * 0.45);
-  vertex(x - half * 0.42, y - half * 0.8);
-  vertex(x - half * 0.22, y - half * 0.45);
-  vertex(x + half * 0.22, y - half * 0.45);
-  vertex(x + half * 0.42, y - half * 0.8);
-  vertex(x + half * 0.9, y - half * 0.45);
-  vertex(x + half * 0.55, y + half * 0.05);
-  vertex(x + half * 0.38, y - half * 0.08);
-  vertex(x + half * 0.38, y + half * 0.85);
-  vertex(x - half * 0.38, y + half * 0.85);
-  vertex(x - half * 0.38, y - half * 0.08);
-  vertex(x - half * 0.55, y + half * 0.05);
-  endShape(CLOSE);
-}
-
-function drawTableShape(x, y, size) {
-  const topWidth = size;
-  const topHeight = size * 0.18;
-  const legHeight = size * 0.56;
-  const legWidth = size * 0.12;
-
-  rect(x, y - legHeight * 0.35, topWidth, topHeight, 8);
-  rect(x - topWidth * 0.34, y + legHeight * 0.18, legWidth, legHeight, 6);
-  rect(x + topWidth * 0.34, y + legHeight * 0.18, legWidth, legHeight, 6);
-}
 
 function drawStatusBar() {
   noStroke();
@@ -169,10 +128,6 @@ function setupHintText() {
 
   if (String(tagIds.red).trim() === '') {
     missingAliases.push('red');
-  }
-
-  if (String(tagIds.table).trim() === '') {
-    missingAliases.push('table');
   }
 
   if (missingAliases.length > 0) {
