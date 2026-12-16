@@ -59,9 +59,6 @@ function nfcRead(message, serialNumber) {
   lastScanTime = millis();
   lastTagLabel = message.alias || serialNumber || 'Unknown tag';
 
-  if (isNfcTag('red', serialNumber)) {
-    shirtReads++;
-  }
 }
 
 
