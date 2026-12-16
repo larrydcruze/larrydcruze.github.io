@@ -2,15 +2,15 @@ const tagIds = {
   red: '04:BA:83:36:DF:2A:81', // Paste the serial number for your shirt tag here.
 };
 
-let chime; 
+//let chime; 
 
 //const chime = new Audio('www.myinstants.com/media/sounds/clock_Q4ZLaIZ.mp3');
 
 async function setup() {
-  background(252, 186, 3); 
+  
   createCanvas(windowWidth, windowHeight);
   enablePermissionsTap(['sound', 'nfc'], 'tap for NFC and audio!!');
-  chime = await loadSound('www.myinstants.com/media/sounds/clock_Q4ZLaIZ.mp3');
+  chime = await loadSound('clock_Q4ZLaIZ.mp3');
 }
 
 function setupTagAliases() {
@@ -27,7 +27,7 @@ function setAliasIfPresent(serialNumber, alias) {
 }
 
 function draw() {
-  
+  background(252, 186, 3); 
 
     if (window.nfcEnabled) {
       if (isNfcTag('red')) {
