@@ -60,3 +60,23 @@ function waitingForTag() {
   textSize(34);
   text('enable NFC', width / 2, height / 2);
 }
+
+function nfcStatusText() {
+  if (window.nfcError) {
+    return window.nfcError;
+  }
+
+  if (window.nfcStatus === 'starting' || window.nfcStatus === 'requesting-permission') {
+    return 'Starting NFC. If Chrome asks, tap Allow.';
+  }
+
+  if (window.nfcStatus === 'unsupported') {
+    return 'Use Android Chrome 89+ on an HTTPS page.';
+  }
+
+  return 'Tap the screen to start NFC scanning.';
+}
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+}
