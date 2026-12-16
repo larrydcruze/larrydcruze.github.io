@@ -29,9 +29,9 @@ function draw() {
       if (isNfcTag('red')) {
         drawRedEffect();
       }
-      else {
+      else if (isNfcTag(tagId !== 'red')){
         drawNoColour();
-    } 
+      }
   }
     else {
       waitingForTag()
@@ -52,5 +52,5 @@ function drawNoColour() {
 function waitingForTag() {
   fill(255);
   textSize(34);
-  text('find a tag!', width / 2, height / 2);
+  text('enable NFC', width / 2, height / 2);
 }
