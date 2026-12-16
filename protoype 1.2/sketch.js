@@ -55,7 +55,7 @@ function draw() {
 }
 
 function nfcRead(message, serialNumber) {
-  scanCount++;
+  //scanCount++;
   lastScanTime = millis();
   lastTagLabel = message.alias || serialNumber || 'Unknown tag';
 
@@ -120,7 +120,7 @@ function drawStatusBar() {
 
   fill(190);
   textSize(13);
-  text('Scans: ' + scanCount + '   red: ' + shirtReads + '   table: ' + tableReads, width / 2, height - 30);
+  //text('Scans: ' + scanCount + '   red: ' + shirtReads + '   table: ' + tableReads, width / 2, height - 30);
 }
 
 function setupHintText() {
